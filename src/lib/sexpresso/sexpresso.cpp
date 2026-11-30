@@ -38,6 +38,43 @@ namespace sexpresso {
         count += 2; // for parantheses
     }
 
+    Sexp::Sexp(const Sexp & that) {
+        this->kind = that.kind;
+        this->count = that.count;
+        switch (that.kind) {
+            case SexpValueKind::STRING: {
+                this->value.str = that.value.str;
+                break;
+            }
+            case SexpValueKind::SEXP: {
+                this->value.sexp = that.value.sexp;
+                break;
+            }
+            default: {
+                throw std::invalid_argument("unknown kind of sexpression");
+            }
+        }
+    }
+
+    Sexp& Sexp::operator=(const Sexp & that) {
+        this->kind = that.kind;
+        this->count = that.count;
+        switch (that.kind) {
+            case SexpValueKind::STRING: {
+                this->value.str = that.value.str;
+                break;
+            }
+            case SexpValueKind::SEXP: {
+                this->value.sexp = that.value.sexp;
+                break;
+            }
+            default: {
+                throw std::invalid_argument("unknown kind of sexpression");
+            }
+        }
+        return *this;
+    }
+
     auto Sexp::addChild(Sexp sexp) -> void {
         if(this->kind == SexpValueKind::STRING) {
             this->kind = SexpValueKind::SEXP;

@@ -21,7 +21,9 @@ namespace sexpresso {
 		Sexp();
 		explicit Sexp(std::string const& strval);
 		explicit Sexp(std::vector<Sexp> const& sexpval);
+		Sexp(const Sexp&);
         SexpValueKind kind {};
+		Sexp& operator =(const Sexp&);
 		unsigned count {0};
         struct { std::vector<Sexp> sexp {}; std::string str {}; } value {};
 		auto addChild(Sexp sexp) -> void;
